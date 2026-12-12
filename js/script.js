@@ -1,7 +1,40 @@
 
 const welcomeScreen = document.querySelector("#welcome-screen");
 const revealButton = document.querySelector("#reveal-button");
+const heartsContainer = document.querySelector("#hearts-container");
 
+for (let i = 0; i < 15; i++) {
+  const heart = document.createElement("span");
+
+  heart.classList.add("heart");
+  heart.textContent = "♥";
+
+  heart.style.left = `${Math.random() * 100}%`;
+  heart.style.fontSize = `${12 + Math.random() * 18}px`;
+
+  heartsContainer.appendChild(heart);
+
+  const duration = 8 + Math.random() * 7;
+  const delay = Math.random() * 10;
+
+  const animation = gsap.timeline({
+    repeat: -1,
+    delay: delay
+  });
+
+  animation
+    .set(heart, { y: 0, opacity: 0 })
+    .to(heart, {
+      opacity: 0.65,
+      duration: 1
+    })
+    .to(heart, {
+      y: -window.innerHeight - 50,
+      opacity: 0,
+      duration: duration,
+      ease: "none"
+    });
+}
 revealButton.addEventListener("click", () => {
 
   gsap.to(welcomeScreen, {

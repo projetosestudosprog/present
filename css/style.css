@@ -80,7 +80,30 @@ main {
   color: #f2b6c6;
   font-size: 1.2rem;
 }
+/* Camada dos corações */
+#hearts-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
 
+/* Corações */
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #f2b6c6;
+  opacity: 0;
+  user-select: none;
+}
+
+/* Conteúdo na frente dos corações */
+#welcome-screen,
+#gift-screen {
+  position: relative;
+  z-index: 1;
+}
 /* Acessibilidade */
 @media (prefers-reduced-motion: reduce) {
   *,
