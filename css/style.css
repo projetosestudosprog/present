@@ -1,4 +1,5 @@
 
+/* CONFIGURAÇÕES GERAIS */
 
 * {
   margin: 0;
@@ -6,14 +7,13 @@
   box-sizing: border-box;
 }
 
-
 body {
   min-height: 100vh;
   background: #050505;
   color: #ffffff;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
-
 
 main {
   min-height: 100vh;
@@ -22,6 +22,8 @@ main {
 [hidden] {
   display: none !important;
 }
+
+/* TELA INICIAL */
 
 #welcome-screen,
 #gift-screen {
@@ -35,6 +37,10 @@ main {
   gap: 20px;
 }
 
+#welcome-screen {
+  position: relative;
+  z-index: 2;
+}
 
 #welcome-screen h1 {
   font-size: clamp(1.8rem, 5vw, 2.8rem);
@@ -46,8 +52,10 @@ main {
   font-size: 1rem;
 }
 
+/* BOTÃO INICIAL */
 
-#reveal-button {
+#reveal-button,
+#letter-button {
   padding: 14px 28px;
   border: 1px solid #777777;
   border-radius: 8px;
@@ -58,29 +66,100 @@ main {
   transition: background 0.3s, color 0.3s;
 }
 
-#reveal-button:hover {
+#reveal-button:hover,
+#letter-button:hover {
   background: #ffffff;
   color: #050505;
 }
 
-#reveal-button:focus-visible {
+#reveal-button:focus-visible,
+#letter-button:focus-visible {
   outline: 2px solid #f2b6c6;
   outline-offset: 4px;
 }
 
-/* Tela do presente */
+/* TELA DO PRESENTE */
+
+#gift-screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 18px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(115, 35, 65, 0.18),
+      transparent 65%
+    ),
+    #050505;
+}
+
+/* CANVAS THREE.JS */
+
+#gift-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* BUQUÊ */
+
 #gift-screen img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: min(65%, 420px);
   height: auto;
   object-fit: contain;
 }
 
-#gift-screen p {
+/* MENSAGEM */
+
+#gift-screen > p {
+  position: relative;
+  z-index: 3;
   color: #f2b6c6;
   font-size: 1.2rem;
 }
 
+/* BOTÃO DA CARTA */
+
+#letter-button {
+  position: relative;
+  z-index: 3;
+  border-color: #f2b6c6;
+  color: #f2b6c6;
+}
+
+/* CARTA */
+
+#love-letter {
+  position: relative;
+  z-index: 3;
+  width: min(90%, 420px);
+  padding: 28px 24px;
+  border: 1px solid rgba(242, 182, 198, 0.4);
+  border-radius: 16px;
+  background: rgba(25, 10, 18, 0.94);
+  box-shadow: 0 0 35px rgba(232, 62, 112, 0.15);
+  line-height: 1.8;
+}
+
+#love-letter h2 {
+  margin-bottom: 12px;
+  color: #f2b6c6;
+  font-weight: 400;
+}
+
+#love-letter p {
+  color: #eeeeee;
+  font-size: 0.95rem;
+}
+
+/* CORAÇÕES DA TELA INICIAL */
 
 #hearts-container {
   position: fixed;
@@ -90,7 +169,6 @@ main {
   z-index: 0;
 }
 
-/* Corações */
 .heart {
   position: absolute;
   bottom: -30px;
@@ -99,13 +177,8 @@ main {
   user-select: none;
 }
 
-/* Conteúdo na frente dos corações */
-#welcome-screen,
-#gift-screen {
-  position: relative;
-  z-index: 1;
-}
-/* Acessibilidade */
+/* ACESSIBILIDADE */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -115,13 +188,19 @@ main {
   }
 }
 
-/* Celulares */
+/* CELULARES */
+
 @media (max-width: 600px) {
   #gift-screen img {
     width: 85%;
+    max-width: 360px;
   }
 
   #welcome-screen h1 {
     max-width: 320px;
+  }
+
+  #love-letter {
+    padding: 22px 18px;
   }
 }

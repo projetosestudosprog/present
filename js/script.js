@@ -1,9 +1,14 @@
 
+import { initThreeScene } from "./three-scene.js";
+
+// ELEMENTOS
 const welcomeScreen = document.querySelector("#welcome-screen");
 const revealButton = document.querySelector("#reveal-button");
 const heartsContainer = document.querySelector("#hearts-container");
 
+// CRIAR CORAÇÕES DA TELA INICIAL
 for (let i = 0; i < 15; i++) {
+
   const heart = document.createElement("span");
 
   heart.classList.add("heart");
@@ -35,30 +40,62 @@ for (let i = 0; i < 15; i++) {
       ease: "none"
     });
 }
+
+// REVELAR PRESENTE
 revealButton.addEventListener("click", () => {
+
+  revealButton.disabled = true;
 
   gsap.to(welcomeScreen, {
     opacity: 0,
     y: -20,
     duration: 0.6,
+
     onComplete: () => {
 
       welcomeScreen.hidden = true;
 
-   
+      // CRIAR TELA DO PRESENTE
       document.querySelector("main").insertAdjacentHTML("beforeend", `
         <section id="gift-screen">
-          <img src="assets/buque.webp" alt="Um lindo buquê de flores">
+
+          <img
+            src="assets/buque.webp"
+            alt="Um lindo buquê de flores"
+          >
+
           <p>Feito especialmente para você ❤️</p>
+
+          <button id="letter-button">
+            Abrir minha cartinha
+          </button>
+
+          <div id="love-letter" hidden>
+            <h2>Uma mensagem para você ❤️</h2>
+
+            <p>
+              Você é uma pessoa muito especial.
+              Preparei esse pequeno presente para
+              demonstrar todo o carinho que sinto por você.
+              Espero que goste! ❤️
+            </p>
+          </div>
+
         </section>
       `);
 
       const giftScreen = document.querySelector("#gift-screen");
       const bouquet = giftScreen.querySelector("img");
       const message = giftScreen.querySelector("p");
+      const letterButton = giftScreen.querySelector("#letter-button");
+      const loveLetter = giftScreen.querySelector("#love-letter");
 
-      // Revelar o buquê
-      gsap.fromTo(bouquet,
+      // INICIAR THREE.JS
+      initThreeScene();
+
+      // ANIMAÇÃO DO BUQUÊ
+      gsap.fromTo(
+        bouquet,
         {
           opacity: 0,
           scale: 0.8,
@@ -72,7 +109,6 @@ revealButton.addEventListener("click", () => {
           ease: "power3.out",
           onComplete: () => {
 
-            // Movimento suave contínuo
             gsap.to(bouquet, {
               y: -8,
               duration: 2,
@@ -85,8 +121,9 @@ revealButton.addEventListener("click", () => {
         }
       );
 
-    
-      gsap.fromTo(message,
+      // ANIMAÇÃO DA MENSAGEM
+      gsap.fromTo(
+        message,
         {
           opacity: 0,
           y: 15
@@ -100,7 +137,37 @@ revealButton.addEventListener("click", () => {
         }
       );
 
+      // ABRIR CARTA
+      letterButton.addEventListener("click", () => {
+
+        if (!loveLetter.hidden) return;
+
+        loveLetter.hidden = false;
+
+        gsap.fromTo(
+          loveLetter,
+          {
+            opacity: 0,
+            scale: 0.8,
+            y: 25
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "back.out(1.5)"
+          }
+        );
+
+        letterButton.textContent = "Mensagem revelada ❤️";
+
+        letterButton.disabled = true;
+
+      });
+
     }
+
   });
 
 });
