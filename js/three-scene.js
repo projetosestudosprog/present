@@ -76,7 +76,8 @@ export function initThreeScene() {
     heartMaterial
   );
 
-  heart.scale.set(0.65, 0.65, 0.65);
+  // CORAÇÃO REDUZIDO
+  heart.scale.set(0.45, 0.45, 0.45);
 
   heart.position.set(0, 1.5, 0);
 
@@ -109,15 +110,11 @@ export function initThreeScene() {
     particleCount * 3
   );
 
-  const particleSizes = [];
-
   for (let i = 0; i < particleCount; i++) {
 
     particlePositions[i * 3] = (Math.random() - 0.5) * 6;
     particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 5;
     particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 3;
-
-    particleSizes.push(Math.random());
 
   }
 
